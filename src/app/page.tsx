@@ -1,3 +1,6 @@
+import { CircleUser } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 import { ProgressRing } from "@/components/ui/progress-ring";
 
 const DAYS_REMAINING = 247;
@@ -5,58 +8,63 @@ const ITEMS_DONE = 92;
 const ITEMS_TOTAL = 367;
 const PROGRESS = Math.round((ITEMS_DONE / ITEMS_TOTAL) * 100);
 
-function formattedToday() {
-  const formatted = new Intl.DateTimeFormat("fr-FR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(new Date());
-  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
-}
-
 export default function DashboardPage() {
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">
-      <section className="flex h-[50vh] flex-col items-center justify-center gap-8 px-6">
-        <div className="flex flex-col items-center gap-1 border-y border-foreground/70 py-4">
-          <h1 className="font-logo text-5xl tracking-tight text-foreground sm:text-6xl">
+      <section
+        className="flex h-[50vh] flex-col gap-10 bg-cover bg-center px-6 py-6 sm:px-12"
+        style={{ backgroundImage: "url('/textures/paper-bg.jpg')" }}
+      >
+        <div className="relative flex items-center justify-center">
+          <h1 className="font-logo text-3xl text-foreground sm:text-4xl">
             Daily ECN
           </h1>
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            {formattedToday()}
-          </p>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Compte"
+            className="absolute right-0 top-1/2 -translate-y-1/2 rounded-full hover:bg-foreground/10"
+          >
+            <CircleUser className="size-5" />
+          </Button>
         </div>
 
-        <p className="max-w-md text-center font-serif text-lg italic text-muted-foreground">
-          « Chaque item appris aujourd&apos;hui est un patient sauvé demain. »
-        </p>
+        <div className="flex flex-1 flex-col items-center justify-center gap-10 sm:flex-row sm:items-center sm:justify-between">
+          <blockquote className="max-w-sm text-center sm:text-left">
+            <p className="font-serif text-xl italic leading-snug text-foreground">
+              « Rien dans la vie n&apos;est à craindre, tout est à comprendre. »
+            </p>
+            <footer className="mt-2 text-xs uppercase tracking-wide text-muted-foreground">
+              — Marie Curie
+            </footer>
+          </blockquote>
 
-        <div className="flex items-center gap-10 sm:gap-14">
-          <div className="text-center">
-            <p className="font-serif text-3xl font-semibold text-foreground">
-              {DAYS_REMAINING}
-            </p>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
-              jours avant les ECN
-            </p>
-          </div>
+          <div className="flex items-center gap-8 sm:gap-10">
+            <div className="text-center">
+              <p className="font-serif text-3xl font-semibold text-foreground">
+                {DAYS_REMAINING}
+              </p>
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                jours avant les ECN
+              </p>
+            </div>
 
-          <div className="relative flex h-24 w-24 items-center justify-center">
-            <ProgressRing value={PROGRESS} />
-            <span className="absolute font-serif text-sm font-semibold text-foreground">
-              {PROGRESS}%
-            </span>
-          </div>
+            <div className="relative flex h-28 w-28 items-center justify-center">
+              <ProgressRing value={PROGRESS} size={112} />
+              <span className="absolute font-serif text-sm font-semibold text-foreground">
+                {PROGRESS}%
+              </span>
+            </div>
 
-          <div className="text-center">
-            <p className="font-serif text-3xl font-semibold text-foreground">
-              {ITEMS_DONE}
-              <span className="text-muted-foreground">/{ITEMS_TOTAL}</span>
-            </p>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
-              items complétés
-            </p>
+            <div className="text-center">
+              <p className="font-serif text-3xl font-semibold text-foreground">
+                {ITEMS_DONE}
+                <span className="text-muted-foreground">/{ITEMS_TOTAL}</span>
+              </p>
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                items complétés
+              </p>
+            </div>
           </div>
         </div>
       </section>
