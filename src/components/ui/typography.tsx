@@ -110,4 +110,57 @@ function Caption({ className, ...props }: React.ComponentProps<"span">) {
   );
 }
 
-export { Kicker, H1, H2, H3, H4, Lead, P, Muted, Caption };
+function Rubric({ className, ...props }: React.ComponentProps<"p">) {
+  return (
+    <p
+      data-slot="rubric"
+      className={cn(
+        "text-sm uppercase tracking-wide text-muted-foreground [font-variant-numeric:oldstyle-nums]",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function DropCapP({ className, ...props }: React.ComponentProps<"p">) {
+  return (
+    <p
+      data-slot="drop-cap"
+      className={cn(
+        "text-justify text-base leading-7 text-foreground hyphens-auto",
+        "first-letter:float-left first-letter:mr-2 first-letter:mt-1 first-letter:font-serif first-letter:text-6xl first-letter:font-bold first-letter:leading-[0.8] first-letter:text-foreground",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function PullQuote({ className, ...props }: React.ComponentProps<"blockquote">) {
+  return (
+    <blockquote
+      data-slot="pull-quote"
+      className={cn(
+        "border-y-2 border-foreground py-4 font-serif text-2xl italic leading-snug text-foreground sm:text-3xl",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export {
+  Kicker,
+  H1,
+  H2,
+  H3,
+  H4,
+  Lead,
+  P,
+  Muted,
+  Caption,
+  Rubric,
+  DropCapP,
+  PullQuote,
+};
