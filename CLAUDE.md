@@ -153,6 +153,21 @@ Après que l'étudiant a répondu, fournis une correction narrative détaillée 
 
 ---
 
+## Workflow de validation UI (Design Recreation)
+Philosophie : "Done, Screenshoted, Critiqued, Improved and over and over"
+
+1. **Programmation** : Coder la page en suivant les spécifications de style.
+2. **Vérification (Screenshot)** : Générer une capture d'écran de rendu avec Puppeteer :
+   ```bash
+   npx puppeteer screenshot <chemin-de-la-page> --fullpage
+   ```
+   *(Capturer également des sections individuelles si nécessaire)*.
+3. **Analyse** : Comparer la capture avec le design de référence et lister les écarts de pixel (espacements, police, couleurs hex, rayons de bordure, etc.).
+4. **Feedback & Pause** : Présenter la liste détaillée des écarts à corriger et **s'arrêter immédiatement** (ne pas réécrire le code avant d'avoir reçu le feu vert).
+5. **Boucle "REITERATE"** : Lorsque l'utilisateur écrit **"REITERATE"**, appliquer les corrections, relancer la capture Puppeteer, réanalyser et attendre à nouveau jusqu'à ce que la précision soit parfaite (écart < 2-3px).
+
+---
+
 ## Roadmap de développement (ordre à respecter)
 
 ### Phase 1 — Scaffold & design system

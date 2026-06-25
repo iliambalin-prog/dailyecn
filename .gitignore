@@ -38,6 +38,7 @@ yarn-error.log*
 
 # claude code
 .claude/
+_screenshot.mjs
 
 # typescript
 *.tsbuildinfo

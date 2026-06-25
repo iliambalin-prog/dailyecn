@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const fontBody = Inter({
@@ -10,6 +11,12 @@ const fontBody = Inter({
 const fontDisplay = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin"],
+});
+
+const fontLogo = localFont({
+  src: "./fonts/Chomsky.otf",
+  variable: "--font-chomsky",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,7 +32,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${fontBody.variable} ${fontDisplay.variable} h-full antialiased`}
+      className={`${fontBody.variable} ${fontDisplay.variable} ${fontLogo.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

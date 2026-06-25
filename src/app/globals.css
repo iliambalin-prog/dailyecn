@@ -5,9 +5,9 @@
 
 :root {
   --radius: 0.3rem;
-  --background: oklch(1 0 0);
+  --background: #fbfbfa;
   --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
+  --card: #fbfbfa;
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
@@ -51,6 +51,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
   --font-serif: var(--font-display);
+  --font-logo: var(--font-chomsky);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
