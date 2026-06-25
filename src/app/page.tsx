@@ -29,38 +29,38 @@ export default function DashboardPage() {
           </Button>
         </div>
 
-        <div className="flex flex-1 flex-wrap items-center justify-center gap-x-14 gap-y-8 px-6 py-6 sm:gap-x-20">
-          <blockquote className="max-w-xs text-center">
-            <p className="font-serif text-lg italic leading-snug text-foreground">
+        <div className="flex flex-1 flex-wrap items-center justify-center gap-x-16 gap-y-10 px-6 py-6 sm:gap-x-24">
+          <blockquote className="max-w-sm text-center">
+            <p className="font-serif text-2xl font-medium italic leading-snug text-foreground sm:text-3xl">
               « Rien dans la vie n&apos;est à craindre, tout est à comprendre. »
             </p>
-            <footer className="mt-2 text-xs uppercase tracking-wide text-muted-foreground">
+            <footer className="mt-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
               — Marie Curie
             </footer>
           </blockquote>
 
           <div className="text-center">
-            <p className="font-serif text-3xl font-semibold text-foreground">
+            <p className="font-serif text-6xl font-bold text-foreground sm:text-7xl">
               {DAYS_REMAINING}
             </p>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
               jours avant les ECN
             </p>
           </div>
 
-          <div className="relative flex h-28 w-28 items-center justify-center">
-            <ProgressRing value={PROGRESS} size={112} />
-            <span className="absolute font-serif text-sm font-semibold text-foreground">
+          <div className="relative flex h-36 w-36 items-center justify-center">
+            <ProgressRing value={PROGRESS} size={144} strokeWidth={8} />
+            <span className="absolute font-serif text-2xl font-bold text-foreground">
               {PROGRESS}%
             </span>
           </div>
 
           <div className="text-center">
-            <p className="font-serif text-3xl font-semibold text-foreground">
+            <p className="font-serif text-6xl font-bold text-foreground sm:text-7xl">
               {ITEMS_DONE}
               <span className="text-muted-foreground">/{ITEMS_TOTAL}</span>
             </p>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
               items complétés
             </p>
           </div>
