@@ -12,26 +12,26 @@ export default function DashboardPage() {
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">
       <section
-        className="flex h-[50vh] flex-col gap-10 bg-cover bg-center px-6 py-6 sm:px-12"
+        className="flex h-[50vh] flex-col bg-cover bg-center"
         style={{ backgroundImage: "url('/textures/paper-bg.jpg')" }}
       >
-        <div className="relative flex items-center justify-center">
-          <h1 className="font-logo text-3xl text-foreground sm:text-4xl">
+        <div className="relative flex items-center justify-center border-b border-foreground/15 bg-background/50 px-6 py-5 backdrop-blur-md sm:px-12">
+          <h1 className="font-logo text-5xl text-foreground sm:text-6xl">
             Daily ECN
           </h1>
           <Button
-            variant="ghost"
+            variant="outline"
             size="icon"
             aria-label="Compte"
-            className="absolute right-0 top-1/2 -translate-y-1/2 rounded-full hover:bg-foreground/10"
+            className="absolute right-6 top-1/2 size-11 -translate-y-1/2 rounded-full border-foreground/30 bg-background/80 hover:bg-background"
           >
-            <CircleUser className="size-5" />
+            <CircleUser className="size-6" />
           </Button>
         </div>
 
-        <div className="flex flex-1 flex-col items-center justify-center gap-10 sm:flex-row sm:items-center sm:justify-between">
-          <blockquote className="max-w-sm text-center sm:text-left">
-            <p className="font-serif text-xl italic leading-snug text-foreground">
+        <div className="flex flex-1 flex-wrap items-center justify-center gap-x-14 gap-y-8 px-6 py-6 sm:gap-x-20">
+          <blockquote className="max-w-xs text-center">
+            <p className="font-serif text-lg italic leading-snug text-foreground">
               « Rien dans la vie n&apos;est à craindre, tout est à comprendre. »
             </p>
             <footer className="mt-2 text-xs uppercase tracking-wide text-muted-foreground">
@@ -39,32 +39,30 @@ export default function DashboardPage() {
             </footer>
           </blockquote>
 
-          <div className="flex items-center gap-8 sm:gap-10">
-            <div className="text-center">
-              <p className="font-serif text-3xl font-semibold text-foreground">
-                {DAYS_REMAINING}
-              </p>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                jours avant les ECN
-              </p>
-            </div>
+          <div className="text-center">
+            <p className="font-serif text-3xl font-semibold text-foreground">
+              {DAYS_REMAINING}
+            </p>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              jours avant les ECN
+            </p>
+          </div>
 
-            <div className="relative flex h-28 w-28 items-center justify-center">
-              <ProgressRing value={PROGRESS} size={112} />
-              <span className="absolute font-serif text-sm font-semibold text-foreground">
-                {PROGRESS}%
-              </span>
-            </div>
+          <div className="relative flex h-28 w-28 items-center justify-center">
+            <ProgressRing value={PROGRESS} size={112} />
+            <span className="absolute font-serif text-sm font-semibold text-foreground">
+              {PROGRESS}%
+            </span>
+          </div>
 
-            <div className="text-center">
-              <p className="font-serif text-3xl font-semibold text-foreground">
-                {ITEMS_DONE}
-                <span className="text-muted-foreground">/{ITEMS_TOTAL}</span>
-              </p>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                items complétés
-              </p>
-            </div>
+          <div className="text-center">
+            <p className="font-serif text-3xl font-semibold text-foreground">
+              {ITEMS_DONE}
+              <span className="text-muted-foreground">/{ITEMS_TOTAL}</span>
+            </p>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">
+              items complétés
+            </p>
           </div>
         </div>
       </section>
