@@ -73,14 +73,14 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <button
-        type="button"
+      <Link
+        href="/tirage"
         className="group flex min-h-[50vh] w-full items-center justify-center bg-foreground transition-colors duration-300 hover:bg-foreground/90 sm:h-[50vh]"
       >
         <span className="font-serif text-2xl font-semibold tracking-wide text-background transition-all duration-300 group-hover:scale-105 group-hover:tracking-widest sm:text-3xl lg:text-4xl">
           Tirer l&apos;item du jour
         </span>
-      </button>
+      </Link>
     </div>
   );
 }
