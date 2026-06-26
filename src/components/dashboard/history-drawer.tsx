@@ -43,7 +43,7 @@ function HistoryDrawer({ className }: { className?: string }) {
           size="icon"
           aria-label="Ouvrir le menu"
           className={cn(
-            "size-11 rounded-full border-foreground/30 bg-background/80 hover:bg-background",
+            "size-11 rounded-full border-foreground/30 bg-background/80 transition-colors hover:bg-foreground/10",
             className,
           )}
         >

@@ -1,4 +1,7 @@
+import Link from "next/link";
+
 import { HistoryDrawer } from "@/components/dashboard/history-drawer";
+import { CursorTooltip } from "@/components/ui/cursor-tooltip";
 import { PieChart } from "@/components/ui/progress-ring";
 
 const DAYS_REMAINING = 247;
@@ -20,35 +23,53 @@ export default function DashboardPage() {
         <div className="mx-10 border-t border-foreground/20 sm:mx-20" />
 
         <div className="flex flex-1 flex-wrap items-center justify-center gap-x-16 gap-y-10 px-6 py-6 sm:gap-x-24">
-          <blockquote className="max-w-sm text-center">
-            <p className="font-serif text-2xl font-medium italic leading-snug text-foreground sm:text-3xl">
-              « Rien dans la vie n&apos;est à craindre, tout est à comprendre. »
-            </p>
-            <footer className="mt-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              — Marie Curie
-            </footer>
-          </blockquote>
+          <CursorTooltip label="Voir sur Wikipédia">
+            <a
+              href="https://fr.wikipedia.org/wiki/Marie_Curie"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block cursor-pointer"
+            >
+              <blockquote className="max-w-sm text-center">
+                <p className="font-serif text-2xl font-medium italic leading-snug text-foreground sm:text-3xl">
+                  « Rien dans la vie n&apos;est à craindre, tout est à
+                  comprendre. »
+                </p>
+                <footer className="mt-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                  — Marie Curie
+                </footer>
+              </blockquote>
+            </a>
+          </CursorTooltip>
 
-          <div className="text-center">
-            <p className="font-serif text-6xl font-bold text-foreground sm:text-7xl">
-              {DAYS_REMAINING}
-            </p>
-            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              jours avant les ECN
-            </p>
-          </div>
+          <CursorTooltip label="En savoir plus">
+            <Link href="/a-propos" className="block cursor-pointer text-center">
+              <p className="font-serif text-6xl font-bold text-foreground sm:text-7xl">
+                {DAYS_REMAINING}
+              </p>
+              <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                jours avant les ECN
+              </p>
+            </Link>
+          </CursorTooltip>
 
-          <PieChart value={PROGRESS} size={144} />
+          <CursorTooltip label="Voir les statistiques">
+            <Link href="/statistiques" className="block cursor-pointer">
+              <PieChart value={PROGRESS} size={144} />
+            </Link>
+          </CursorTooltip>
 
-          <div className="text-center">
-            <p className="font-serif text-6xl font-bold text-foreground sm:text-7xl">
-              {ITEMS_DONE}
-              <span className="text-muted-foreground">/{ITEMS_TOTAL}</span>
-            </p>
-            <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              items complétés
-            </p>
-          </div>
+          <CursorTooltip label="Voir tous les items">
+            <Link href="/items" className="block cursor-pointer text-center">
+              <p className="font-serif text-6xl font-bold text-foreground sm:text-7xl">
+                {ITEMS_DONE}
+                <span className="text-muted-foreground">/{ITEMS_TOTAL}</span>
+              </p>
+              <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                items complétés
+              </p>
+            </Link>
+          </CursorTooltip>
         </div>
       </section>
 
