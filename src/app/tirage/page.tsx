@@ -18,7 +18,9 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { SlotReel, ROW_HEIGHT, VISIBLE_ROWS } from "@/components/dashboard/slot-reel";
-import { MOCK_ITEM_POOL, TODAY_ITEM } from "@/lib/mock-items";
+import type { EcnItem } from "@/lib/ecn-items";
+import { buildMockStatusMap, pickAvailableItem } from "@/lib/item-status";
+import { MOCK_ITEM_POOL } from "@/lib/mock-items";
 import { cn } from "@/lib/utils";
 
 type Phase = "spinning" | "landed" | "lifted";
@@ -33,6 +35,13 @@ export default function TiragePage() {
   const router = useRouter();
   const [phase, setPhase] = React.useState<Phase>("spinning");
   const [muted, setMuted] = React.useState(false);
+  const [todayItem, setTodayItem] = React.useState<EcnItem | null>(null);
+
+  // Drawn client-side only (Math.random) to avoid SSR/client hydration
+  // mismatch — same constraint as SlotReel's own reel shuffle.
+  React.useEffect(() => {
+    setTodayItem(pickAvailableItem(MOCK_ITEM_POOL, buildMockStatusMap()));
+  }, []);
 
   React.useEffect(() => {
     if (phase !== "landed") return;
@@ -63,12 +72,14 @@ export default function TiragePage() {
           }}
         >
           <div className="relative w-full">
-            <SlotReel
-              pool={MOCK_ITEM_POOL}
-              target={TODAY_ITEM}
-              muted={muted}
-              onComplete={() => setPhase("landed")}
-            />
+            {todayItem && (
+              <SlotReel
+                pool={MOCK_ITEM_POOL}
+                target={todayItem}
+                muted={muted}
+                onComplete={() => setPhase("landed")}
+              />
+            )}
 
             <div
               className="absolute inset-x-0 flex items-center justify-center gap-2 transition-opacity duration-500"

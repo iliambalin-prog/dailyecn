@@ -22,21 +22,24 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Kicker } from "@/components/ui/typography";
+import { ECN_ITEMS } from "@/lib/ecn-items";
 import { cn } from "@/lib/utils";
 
-interface PastItem {
-  number: number;
-  title: string;
-  date: string;
-}
-
-const PAST_ITEMS: PastItem[] = [
-  { number: 328, title: "Arrêt cardio-respiratoire", date: "24 juin 2026" },
-  { number: 197, title: "Diabète de type 2", date: "23 juin 2026" },
-  { number: 245, title: "Embolie pulmonaire", date: "22 juin 2026" },
-  { number: 156, title: "Pneumonie aiguë communautaire", date: "21 juin 2026" },
-  { number: 302, title: "Accident vasculaire cérébral", date: "20 juin 2026" },
+// Derniers items marqués "Terminé" dans le mock de statuts (cf. item-status.ts) —
+// titres tirés de la vraie nomenclature, dates de démo décroissantes.
+const PAST_ITEM_NUMBERS = [121, 120, 119, 118, 117];
+const PAST_DATES = [
+  "24 juin 2026",
+  "23 juin 2026",
+  "22 juin 2026",
+  "21 juin 2026",
+  "20 juin 2026",
 ];
+
+const PAST_ITEMS = PAST_ITEM_NUMBERS.map((number, i) => {
+  const item = ECN_ITEMS.find((it) => it.number === number)!;
+  return { number: item.number, title: item.title, date: PAST_DATES[i] };
+});
 
 const MORE_LINKS = [
   { label: "Statistiques", icon: ChartPie, href: "/statistiques" },

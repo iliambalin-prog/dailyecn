@@ -1,4 +1,4 @@
-import { ECN_ITEMS } from "@/lib/ecn-items";
+import { ECN_ITEMS, type EcnItem } from "@/lib/ecn-items";
 
 export type ItemStatus = "pending" | "studying" | "completed" | "skipped";
 
@@ -28,3 +28,16 @@ export const STATUS_LABELS: Record<ItemStatus, string> = {
   completed: "Terminé",
   skipped: "Passé",
 };
+
+// Anti-répétition : le tirage du jour se fait au hasard parmi les items pas
+// encore vus (pending/skipped), jamais parmi ceux déjà terminés ou en cours.
+export function pickAvailableItem(
+  pool: EcnItem[],
+  statusMap: Record<number, ItemStatus>,
+): EcnItem {
+  const available = pool.filter((item) => {
+    const status = statusMap[item.number];
+    return status === "pending" || status === "skipped";
+  });
+  return available[Math.floor(Math.random() * available.length)];
+}
