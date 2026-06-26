@@ -1,7 +1,7 @@
 import { CircleUser } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { ProgressRing } from "@/components/ui/progress-ring";
+import { PieChart } from "@/components/ui/progress-ring";
 
 const DAYS_REMAINING = 247;
 const ITEMS_DONE = 92;
@@ -48,12 +48,7 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <div className="relative flex h-36 w-36 items-center justify-center">
-            <ProgressRing value={PROGRESS} size={144} strokeWidth={8} />
-            <span className="absolute font-serif text-2xl font-bold text-foreground">
-              {PROGRESS}%
-            </span>
-          </div>
+          <PieChart value={PROGRESS} size={144} />
 
           <div className="text-center">
             <p className="font-serif text-6xl font-bold text-foreground sm:text-7xl">

@@ -2,53 +2,27 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-interface ProgressRingProps extends React.ComponentProps<"svg"> {
+interface PieChartProps extends React.ComponentProps<"div"> {
   value: number;
   size?: number;
-  strokeWidth?: number;
 }
 
-function ProgressRing({
-  value,
-  size = 96,
-  strokeWidth = 5,
-  className,
-  ...props
-}: ProgressRingProps) {
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (Math.min(100, Math.max(0, value)) / 100) * circumference;
+function PieChart({ value, size = 144, className, style, ...props }: PieChartProps) {
+  const clamped = Math.min(100, Math.max(0, value));
 
   return (
-    <svg
-      data-slot="progress-ring"
-      width={size}
-      height={size}
-      viewBox={`0 0 ${size} ${size}`}
-      className={cn("-rotate-90", className)}
+    <div
+      data-slot="pie-chart"
+      className={cn("rounded-full", className)}
+      style={{
+        width: size,
+        height: size,
+        background: `conic-gradient(var(--foreground) ${clamped}%, var(--border) ${clamped}% 100%)`,
+        ...style,
+      }}
       {...props}
-    >
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radius}
-        fill="none"
-        stroke="var(--border)"
-        strokeWidth={strokeWidth}
-      />
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={radius}
-        fill="none"
-        stroke="var(--foreground)"
-        strokeWidth={strokeWidth}
-        strokeDasharray={circumference}
-        strokeDashoffset={offset}
-        strokeLinecap="round"
-      />
-    </svg>
+    />
   );
 }
 
-export { ProgressRing };
+export { PieChart };
