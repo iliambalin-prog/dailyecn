@@ -113,7 +113,7 @@ function HistoryDrawer({ className }: { className?: string }) {
             </div>
           ))}
 
-          <Button asChild variant="outline" className="w-full gap-2">
+          <Button asChild size="lg" className="w-full gap-2">
             <Link href="/items">
               <List className="size-4" />
               Voir tous les items
