@@ -1,12 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { Volume2, VolumeX } from "lucide-react";
 
 import type { EcnItem } from "@/lib/mock-items";
 import { cn } from "@/lib/utils";
 
-const ROW_HEIGHT = 180;
+const ROW_HEIGHT = 200;
 const VISIBLE_ROWS = 3;
 const REEL_LENGTH = 42;
 const TRAILING_ROWS = 4;
@@ -16,6 +15,7 @@ const SETTLE_MS = 550;
 interface SlotReelProps {
   pool: EcnItem[];
   target: EcnItem;
+  muted: boolean;
   onComplete?: () => void;
   className?: string;
 }
@@ -67,12 +67,11 @@ function scheduleTicks(audioCtx: AudioContext, muted: () => boolean) {
   return timeouts;
 }
 
-function SlotReel({ pool, target, onComplete, className }: SlotReelProps) {
+function SlotReel({ pool, target, muted, onComplete, className }: SlotReelProps) {
   const [reel, setReel] = React.useState<Reel | null>(null);
   const [offset, setOffset] = React.useState(0);
   const [blur, setBlur] = React.useState(6);
   const [settled, setSettled] = React.useState(false);
-  const [muted, setMuted] = React.useState(false);
   const mutedRef = React.useRef(muted);
   mutedRef.current = muted;
 
@@ -120,56 +119,45 @@ function SlotReel({ pool, target, onComplete, className }: SlotReelProps) {
   }, [reel]);
 
   return (
-    <div className={cn("relative", className)}>
-      <button
-        type="button"
-        aria-label={muted ? "Activer le son" : "Couper le son"}
-        onClick={() => setMuted((m) => !m)}
-        className="absolute -top-12 right-0 text-muted-foreground transition-colors hover:text-foreground"
-      >
-        {muted ? <VolumeX className="size-5" /> : <Volume2 className="size-5" />}
-      </button>
-
+    <div
+      className={cn("relative mx-auto overflow-hidden bg-background", className)}
+      style={{ height: ROW_HEIGHT * VISIBLE_ROWS, width: 620 }}
+    >
       <div
-        className="relative mx-auto overflow-hidden bg-background"
-        style={{ height: ROW_HEIGHT * VISIBLE_ROWS, width: 560 }}
+        className="absolute inset-x-0 top-0"
+        style={{
+          transform: `translateY(${-offset}px)`,
+          transition: `transform ${DURATION_MS}ms cubic-bezier(0.12, 0, 0.09, 1)`,
+          filter: `blur(${blur}px)`,
+          willChange: "transform, filter",
+        }}
       >
-        <div
-          className="absolute inset-x-0 top-0"
-          style={{
-            transform: `translateY(${-offset}px)`,
-            transition: `transform ${DURATION_MS}ms cubic-bezier(0.12, 0, 0.09, 1)`,
-            filter: `blur(${blur}px)`,
-            willChange: "transform, filter",
-          }}
-        >
-          {reel?.rows.map((item, i) => {
-            const isCenter = i === reel.targetIndex;
-            return (
-              <div
-                key={i}
-                className="flex flex-col items-center justify-center text-center"
-                style={{
-                  height: ROW_HEIGHT,
-                  transition: `filter ${SETTLE_MS}ms ease, opacity ${SETTLE_MS}ms ease`,
-                  filter: settled && !isCenter ? "blur(14px)" : undefined,
-                  opacity: settled && !isCenter ? 0 : 1,
-                }}
-              >
-                <p className="font-serif text-6xl font-bold text-foreground sm:text-7xl">
-                  Item {item.number}
-                </p>
-                <p className="mt-2 text-xl text-muted-foreground">{item.title}</p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" />
+        {reel?.rows.map((item, i) => {
+          const isCenter = i === reel.targetIndex;
+          return (
+            <div
+              key={i}
+              className="flex flex-col items-center justify-center text-center"
+              style={{
+                height: ROW_HEIGHT,
+                transition: `filter ${SETTLE_MS}ms ease, opacity ${SETTLE_MS}ms ease`,
+                filter: settled && !isCenter ? "blur(14px)" : undefined,
+                opacity: settled && !isCenter ? 0 : 1,
+              }}
+            >
+              <p className="font-serif text-7xl font-bold text-foreground sm:text-8xl">
+                Item {item.number}
+              </p>
+              <p className="mt-3 text-2xl text-muted-foreground">{item.title}</p>
+            </div>
+          );
+        })}
       </div>
+
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" />
     </div>
   );
 }
 
-export { SlotReel };
+export { SlotReel, ROW_HEIGHT, VISIBLE_ROWS };
