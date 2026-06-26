@@ -1,13 +1,23 @@
 "use client";
 
-import { Mail, Menu, Settings, Shuffle, User } from "lucide-react";
+import {
+  ChartPie,
+  HelpCircle,
+  List,
+  LogOut,
+  Mail,
+  Menu,
+  Settings,
+  Shuffle,
+  User,
+} from "lucide-react";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
   Sheet,
   SheetContent,
-  SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
@@ -28,11 +38,29 @@ const PAST_ITEMS: PastItem[] = [
   { number: 302, title: "Accident vasculaire cérébral", date: "20 juin 2026" },
 ];
 
-const GENERIC_LINKS = [
-  { label: "Compte", icon: User },
-  { label: "Paramètres", icon: Settings },
-  { label: "Nous contacter", icon: Mail },
+const MORE_LINKS = [
+  { label: "Statistiques", icon: ChartPie, href: "/statistiques" },
+  { label: "Compte", icon: User, href: "/compte" },
+  { label: "Paramètres", icon: Settings, href: "/parametres" },
+  { label: "Aide", icon: HelpCircle, href: "/aide" },
+  { label: "Nous contacter", icon: Mail, href: "/contact" },
 ];
+
+function ChapterTitle({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <h2
+      className={cn("font-serif text-xl font-bold text-foreground", className)}
+    >
+      {children}
+    </h2>
+  );
+}
 
 function HistoryDrawer({ className }: { className?: string }) {
   return (
@@ -54,22 +82,17 @@ function HistoryDrawer({ className }: { className?: string }) {
         side="right"
         className="w-full overflow-y-auto sm:max-w-md"
       >
-        <SheetHeader className="border-b">
-          <Kicker>Menu</Kicker>
-          <SheetTitle className="font-serif text-2xl">Daily ECN</SheetTitle>
-        </SheetHeader>
+        <SheetTitle className="sr-only">Menu de navigation</SheetTitle>
 
-        <div className="px-6">
+        <div className="flex flex-col gap-4 px-6 pt-10">
+          <ChapterTitle>Révisions</ChapterTitle>
+
           <Button size="lg" className="w-full gap-2">
             <Shuffle className="size-4" />
             Générer un cas clinique aléatoire
           </Button>
-        </div>
 
-        <Separator />
-
-        <div className="flex flex-col gap-4 px-6">
-          <Kicker>Historique</Kicker>
+          <Kicker className="mt-2">Cas déjà vus</Kicker>
           {PAST_ITEMS.map((item, i) => (
             <div key={item.number}>
               {i > 0 && <Separator className="mb-4" />}
@@ -89,17 +112,37 @@ function HistoryDrawer({ className }: { className?: string }) {
               </div>
             </div>
           ))}
+
+          <Button asChild variant="outline" className="w-full gap-2">
+            <Link href="/items">
+              <List className="size-4" />
+              Voir tous les items
+            </Link>
+          </Button>
         </div>
 
-        <Separator />
+        <Separator className="my-4" />
 
         <div className="flex flex-col gap-1 px-6 pb-6">
-          {GENERIC_LINKS.map(({ label, icon: Icon }) => (
-            <Button key={label} variant="ghost" className="justify-start gap-3">
-              <Icon className="size-4" />
-              {label}
+          <ChapterTitle className="mb-2">Autres</ChapterTitle>
+          {MORE_LINKS.map(({ label, icon: Icon, href }) => (
+            <Button
+              key={label}
+              asChild
+              variant="ghost"
+              className="justify-start gap-3"
+            >
+              <Link href={href}>
+                <Icon className="size-4" />
+                {label}
+              </Link>
             </Button>
           ))}
+
+          <Button variant="ghost" className="justify-start gap-3">
+            <LogOut className="size-4" />
+            Déconnexion
+          </Button>
         </div>
       </SheetContent>
     </Sheet>
