@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleUser, Mail, Settings, Shuffle, User } from "lucide-react";
+import { Mail, Menu, Settings, Shuffle, User } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -41,13 +41,13 @@ function HistoryDrawer({ className }: { className?: string }) {
         <Button
           variant="outline"
           size="icon"
-          aria-label="Compte et historique"
+          aria-label="Ouvrir le menu"
           className={cn(
             "size-11 rounded-full border-foreground/30 bg-background/80 hover:bg-background",
             className,
           )}
         >
-          <CircleUser className="size-6" />
+          <Menu className="size-5" />
         </Button>
       </SheetTrigger>
       <SheetContent
