@@ -15,8 +15,8 @@ function PieChart({ value, size = 144, className, style, ...props }: PieChartPro
       data-slot="pie-chart"
       className={cn("rounded-full", className)}
       style={{
-        width: size,
-        height: size,
+        width: `min(${size}px, 24vw)`,
+        height: `min(${size}px, 24vw)`,
         background: `conic-gradient(#000000 ${clamped}%, #ffffff ${clamped}% 100%)`,
         ...style,
       }}
