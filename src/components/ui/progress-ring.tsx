@@ -17,7 +17,7 @@ function PieChart({ value, size = 144, className, style, ...props }: PieChartPro
       style={{
         width: size,
         height: size,
-        background: `conic-gradient(var(--foreground) ${clamped}%, var(--border) ${clamped}% 100%)`,
+        background: `conic-gradient(var(--foreground) ${clamped}%, #ffffff ${clamped}% 100%)`,
         ...style,
       }}
       {...props}
