@@ -2,7 +2,7 @@ import { HistoryDrawer } from "@/components/dashboard/history-drawer";
 import { PieChart } from "@/components/ui/progress-ring";
 
 const DAYS_REMAINING = 247;
-const ITEMS_DONE = 92;
+const ITEMS_DONE = 121;
 const ITEMS_TOTAL = 367;
 const PROGRESS = Math.round((ITEMS_DONE / ITEMS_TOTAL) * 100);
 
@@ -10,7 +10,7 @@ export default function DashboardPage() {
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">
       <section className="flex h-[50vh] flex-col bg-background">
-        <div className="relative flex items-center justify-center pt-8 pb-6">
+        <div className="relative mx-auto flex w-full max-w-4xl items-center justify-center px-6 pt-8 pb-6">
           <h1 className="font-logo text-5xl text-foreground sm:text-6xl">
             Daily ECN
           </h1>

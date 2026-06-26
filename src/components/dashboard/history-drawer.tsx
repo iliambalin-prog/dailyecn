@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleUser } from "lucide-react";
+import { CircleUser, Mail, Settings, Shuffle, User } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -28,6 +28,12 @@ const PAST_ITEMS: PastItem[] = [
   { number: 302, title: "Accident vasculaire cérébral", date: "20 juin 2026" },
 ];
 
+const GENERIC_LINKS = [
+  { label: "Compte", icon: User },
+  { label: "Paramètres", icon: Settings },
+  { label: "Nous contacter", icon: Mail },
+];
+
 function HistoryDrawer({ className }: { className?: string }) {
   return (
     <Sheet>
@@ -44,15 +50,26 @@ function HistoryDrawer({ className }: { className?: string }) {
           <CircleUser className="size-6" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-full sm:max-w-md">
+      <SheetContent
+        side="right"
+        className="w-full overflow-y-auto sm:max-w-md"
+      >
         <SheetHeader className="border-b">
-          <Kicker>Historique</Kicker>
-          <SheetTitle className="font-serif text-2xl">
-            Items déjà étudiés
-          </SheetTitle>
+          <Kicker>Menu</Kicker>
+          <SheetTitle className="font-serif text-2xl">Daily ECN</SheetTitle>
         </SheetHeader>
 
-        <div className="flex flex-col gap-4 overflow-y-auto px-6 pb-6">
+        <div className="px-6">
+          <Button size="lg" className="w-full gap-2">
+            <Shuffle className="size-4" />
+            Générer un cas clinique aléatoire
+          </Button>
+        </div>
+
+        <Separator />
+
+        <div className="flex flex-col gap-4 px-6">
+          <Kicker>Historique</Kicker>
           {PAST_ITEMS.map((item, i) => (
             <div key={item.number}>
               {i > 0 && <Separator className="mb-4" />}
@@ -71,6 +88,17 @@ function HistoryDrawer({ className }: { className?: string }) {
                 </Button>
               </div>
             </div>
+          ))}
+        </div>
+
+        <Separator />
+
+        <div className="flex flex-col gap-1 px-6 pb-6">
+          {GENERIC_LINKS.map(({ label, icon: Icon }) => (
+            <Button key={label} variant="ghost" className="justify-start gap-3">
+              <Icon className="size-4" />
+              {label}
+            </Button>
           ))}
         </div>
       </SheetContent>
