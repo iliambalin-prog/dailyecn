@@ -19,11 +19,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { SlotReel, ROW_HEIGHT, VISIBLE_ROWS } from "@/components/dashboard/slot-reel";
 import { MOCK_ITEM_POOL, TODAY_ITEM } from "@/lib/mock-items";
+import { cn } from "@/lib/utils";
 
 type Phase = "spinning" | "landed" | "lifted";
 
 const WINDOW_HEIGHT = ROW_HEIGHT * VISIBLE_ROWS;
-const SLIDE_PX = 180;
+const BUTTONS_TOP = WINDOW_HEIGHT / 2 + 90;
+// Scales with viewport so the slide stays ample on desktop without pushing
+// the item off-screen on narrow phones.
+const SLIDE_TRANSFORM = "translateX(calc(-1 * clamp(24px, 12vw, 180px)))";
 
 export default function TiragePage() {
   const router = useRouter();
@@ -54,11 +58,11 @@ export default function TiragePage() {
         <div
           className="flex justify-center"
           style={{
-            transform: `translateX(${phase === "lifted" ? -SLIDE_PX : 0}px)`,
+            transform: phase === "lifted" ? SLIDE_TRANSFORM : "translateX(0)",
             transition: "transform 900ms cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         >
-          <div className="relative">
+          <div className="relative w-full">
             <SlotReel
               pool={MOCK_ITEM_POOL}
               target={TODAY_ITEM}
@@ -68,8 +72,9 @@ export default function TiragePage() {
 
             <div
               className="absolute inset-x-0 flex items-center justify-center gap-2 transition-opacity duration-500"
+              aria-hidden={phase !== "lifted"}
               style={{
-                top: WINDOW_HEIGHT / 2 + 90,
+                top: BUTTONS_TOP,
                 opacity: phase === "lifted" ? 1 : 0,
                 transitionDelay: phase === "lifted" ? "250ms" : "0ms",
                 pointerEvents: phase === "lifted" ? "auto" : "none",
@@ -77,7 +82,12 @@ export default function TiragePage() {
             >
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="ghost" size="sm" className="text-muted-foreground">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="text-muted-foreground"
+                    tabIndex={phase === "lifted" ? undefined : -1}
+                  >
                     Faire plus tard
                   </Button>
                 </AlertDialogTrigger>
@@ -101,7 +111,12 @@ export default function TiragePage() {
 
               <AlertDialog>
                 <AlertDialogTrigger asChild>
-                  <Button variant="ghost" size="sm" className="text-muted-foreground">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="text-muted-foreground"
+                    tabIndex={phase === "lifted" ? undefined : -1}
+                  >
                     Supprimer
                   </Button>
                 </AlertDialogTrigger>
@@ -128,15 +143,20 @@ export default function TiragePage() {
         <Link
           href="/etude"
           aria-label="Étudier"
-          className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center justify-center transition-opacity duration-500"
+          aria-hidden={phase !== "lifted"}
+          tabIndex={phase === "lifted" ? undefined : -1}
+          className={cn(
+            "absolute left-1/2 top-[460px] flex -translate-x-1/2 items-center justify-center transition-opacity duration-500",
+            "sm:left-auto sm:right-4 sm:top-1/2 sm:translate-x-0 sm:-translate-y-1/2",
+          )}
           style={{
             opacity: phase === "lifted" ? 1 : 0,
             transitionDelay: phase === "lifted" ? "250ms" : "0ms",
             pointerEvents: phase === "lifted" ? "auto" : "none",
           }}
         >
-          <span className="flex size-20 items-center justify-center rounded-full bg-foreground text-background transition-transform duration-300 hover:scale-110">
-            <ArrowRight className="size-8" />
+          <span className="flex size-14 items-center justify-center rounded-full bg-foreground text-background transition-transform duration-300 hover:scale-110 sm:size-20">
+            <ArrowRight className="size-6 sm:size-8" />
           </span>
         </Link>
       </div>

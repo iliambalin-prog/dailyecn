@@ -120,8 +120,11 @@ function SlotReel({ pool, target, muted, onComplete, className }: SlotReelProps)
 
   return (
     <div
-      className={cn("relative mx-auto overflow-hidden bg-background", className)}
-      style={{ height: ROW_HEIGHT * VISIBLE_ROWS, width: 620 }}
+      className={cn(
+        "relative mx-auto w-full max-w-[620px] overflow-hidden bg-background",
+        className,
+      )}
+      style={{ height: ROW_HEIGHT * VISIBLE_ROWS }}
     >
       <div
         className="absolute inset-x-0 top-0"
