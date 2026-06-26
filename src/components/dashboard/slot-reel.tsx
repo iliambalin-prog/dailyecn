@@ -6,8 +6,8 @@ import { Volume2, VolumeX } from "lucide-react";
 import type { EcnItem } from "@/lib/mock-items";
 import { cn } from "@/lib/utils";
 
-const ROW_HEIGHT = 96;
-const VISIBLE_ROWS = 5;
+const ROW_HEIGHT = 160;
+const VISIBLE_ROWS = 3;
 const REEL_LENGTH = 42;
 const DURATION_MS = 3800;
 
@@ -114,8 +114,8 @@ function SlotReel({ pool, target, onComplete, className }: SlotReelProps) {
       </button>
 
       <div
-        className="relative mx-auto overflow-hidden border-y-2 border-foreground bg-background"
-        style={{ height: ROW_HEIGHT * VISIBLE_ROWS, width: 380 }}
+        className="relative mx-auto overflow-hidden bg-background"
+        style={{ height: ROW_HEIGHT * VISIBLE_ROWS, width: 460 }}
       >
         <div
           className="absolute inset-x-0 top-0"
@@ -132,23 +132,16 @@ function SlotReel({ pool, target, onComplete, className }: SlotReelProps) {
               className="flex flex-col items-center justify-center text-center"
               style={{ height: ROW_HEIGHT }}
             >
-              <p className="font-serif text-2xl font-bold text-foreground">
+              <p className="font-serif text-5xl font-bold text-foreground">
                 Item {item.number}
               </p>
-              <p className="text-sm text-muted-foreground">{item.title}</p>
+              <p className="mt-2 text-lg text-muted-foreground">{item.title}</p>
             </div>
           ))}
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-background to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background to-transparent" />
-        <div
-          className="pointer-events-none absolute inset-x-0 border-y border-foreground/20"
-          style={{
-            top: ROW_HEIGHT * Math.floor(VISIBLE_ROWS / 2),
-            height: ROW_HEIGHT,
-          }}
-        />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" />
       </div>
     </div>
   );
