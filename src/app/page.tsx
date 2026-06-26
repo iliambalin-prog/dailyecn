@@ -1,6 +1,4 @@
-import { CircleUser } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
+import { HistoryDrawer } from "@/components/dashboard/history-drawer";
 import { PieChart } from "@/components/ui/progress-ring";
 
 const DAYS_REMAINING = 247;
@@ -11,23 +9,15 @@ const PROGRESS = Math.round((ITEMS_DONE / ITEMS_TOTAL) * 100);
 export default function DashboardPage() {
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">
-      <section
-        className="flex h-[50vh] flex-col bg-cover bg-center"
-        style={{ backgroundImage: "url('/textures/paper-bg.jpg')" }}
-      >
-        <div className="relative flex items-center justify-center border-b border-foreground/15 bg-background/50 px-6 py-5 backdrop-blur-md sm:px-12">
+      <section className="flex h-[50vh] flex-col bg-background">
+        <div className="relative flex items-center justify-center pt-8 pb-6">
           <h1 className="font-logo text-5xl text-foreground sm:text-6xl">
             Daily ECN
           </h1>
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label="Compte"
-            className="absolute right-6 top-1/2 size-11 -translate-y-1/2 rounded-full border-foreground/30 bg-background/80 hover:bg-background"
-          >
-            <CircleUser className="size-6" />
-          </Button>
+          <HistoryDrawer className="absolute right-6 top-1/2 -translate-y-1/2" />
         </div>
+
+        <div className="mx-10 border-t border-foreground/20 sm:mx-20" />
 
         <div className="flex flex-1 flex-wrap items-center justify-center gap-x-16 gap-y-10 px-6 py-6 sm:gap-x-24">
           <blockquote className="max-w-sm text-center">
