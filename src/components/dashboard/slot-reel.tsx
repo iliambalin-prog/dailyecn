@@ -6,10 +6,12 @@ import { Volume2, VolumeX } from "lucide-react";
 import type { EcnItem } from "@/lib/mock-items";
 import { cn } from "@/lib/utils";
 
-const ROW_HEIGHT = 160;
+const ROW_HEIGHT = 180;
 const VISIBLE_ROWS = 3;
 const REEL_LENGTH = 42;
+const TRAILING_ROWS = 4;
 const DURATION_MS = 3800;
+const SETTLE_MS = 550;
 
 interface SlotReelProps {
   pool: EcnItem[];
@@ -18,13 +20,22 @@ interface SlotReelProps {
   className?: string;
 }
 
-function buildReel(pool: EcnItem[], target: EcnItem): EcnItem[] {
+interface Reel {
+  rows: EcnItem[];
+  targetIndex: number;
+}
+
+function buildReel(pool: EcnItem[], target: EcnItem): Reel {
   const rows: EcnItem[] = [];
   for (let i = 0; i < REEL_LENGTH - 1; i++) {
     rows.push(pool[Math.floor(Math.random() * pool.length)]);
   }
+  const targetIndex = rows.length;
   rows.push(target);
-  return rows;
+  for (let i = 0; i < TRAILING_ROWS; i++) {
+    rows.push(pool[Math.floor(Math.random() * pool.length)]);
+  }
+  return { rows, targetIndex };
 }
 
 function playTick(ctx: AudioContext) {
@@ -57,9 +68,10 @@ function scheduleTicks(audioCtx: AudioContext, muted: () => boolean) {
 }
 
 function SlotReel({ pool, target, onComplete, className }: SlotReelProps) {
-  const [reel, setReel] = React.useState<EcnItem[] | null>(null);
+  const [reel, setReel] = React.useState<Reel | null>(null);
   const [offset, setOffset] = React.useState(0);
   const [blur, setBlur] = React.useState(6);
+  const [settled, setSettled] = React.useState(false);
   const [muted, setMuted] = React.useState(false);
   const mutedRef = React.useRef(muted);
   mutedRef.current = muted;
@@ -73,7 +85,7 @@ function SlotReel({ pool, target, onComplete, className }: SlotReelProps) {
   React.useEffect(() => {
     if (!reel) return;
 
-    const finalOffset = (reel.length - Math.ceil(VISIBLE_ROWS / 2)) * ROW_HEIGHT;
+    const finalOffset = (reel.targetIndex - Math.floor(VISIBLE_ROWS / 2)) * ROW_HEIGHT;
 
     const raf = requestAnimationFrame(() => {
       setOffset(finalOffset);
@@ -89,12 +101,17 @@ function SlotReel({ pool, target, onComplete, className }: SlotReelProps) {
       // Web Audio unavailable — fail silently, animation still works.
     }
 
+    const settleTimer = setTimeout(() => {
+      setSettled(true);
+    }, DURATION_MS + 150);
+
     const completeTimer = setTimeout(() => {
       onComplete?.();
-    }, DURATION_MS + 150);
+    }, DURATION_MS + 150 + SETTLE_MS);
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(settleTimer);
       clearTimeout(completeTimer);
       timeouts.forEach(clearTimeout);
       audioCtx?.close();
@@ -115,7 +132,7 @@ function SlotReel({ pool, target, onComplete, className }: SlotReelProps) {
 
       <div
         className="relative mx-auto overflow-hidden bg-background"
-        style={{ height: ROW_HEIGHT * VISIBLE_ROWS, width: 460 }}
+        style={{ height: ROW_HEIGHT * VISIBLE_ROWS, width: 560 }}
       >
         <div
           className="absolute inset-x-0 top-0"
@@ -126,18 +143,26 @@ function SlotReel({ pool, target, onComplete, className }: SlotReelProps) {
             willChange: "transform, filter",
           }}
         >
-          {reel?.map((item, i) => (
-            <div
-              key={i}
-              className="flex flex-col items-center justify-center text-center"
-              style={{ height: ROW_HEIGHT }}
-            >
-              <p className="font-serif text-5xl font-bold text-foreground">
-                Item {item.number}
-              </p>
-              <p className="mt-2 text-lg text-muted-foreground">{item.title}</p>
-            </div>
-          ))}
+          {reel?.rows.map((item, i) => {
+            const isCenter = i === reel.targetIndex;
+            return (
+              <div
+                key={i}
+                className="flex flex-col items-center justify-center text-center"
+                style={{
+                  height: ROW_HEIGHT,
+                  transition: `filter ${SETTLE_MS}ms ease, opacity ${SETTLE_MS}ms ease`,
+                  filter: settled && !isCenter ? "blur(14px)" : undefined,
+                  opacity: settled && !isCenter ? 0 : 1,
+                }}
+              >
+                <p className="font-serif text-6xl font-bold text-foreground sm:text-7xl">
+                  Item {item.number}
+                </p>
+                <p className="mt-2 text-xl text-muted-foreground">{item.title}</p>
+              </div>
+            );
+          })}
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-background to-transparent" />
