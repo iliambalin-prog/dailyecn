@@ -82,17 +82,26 @@ chat_history
   - **"Étudier"** → navigate vers study page
 
 ### 3. Study page
-- Illness script affiché **segment par segment** avec bouton "Suivant" entre chaque
-- Segments dans cet ordre fixe :
-  1. Terrain & facteurs prédisposants
-  2. Physiopathologie / mécanisme
-  3. Présentation clinique
-  4. Examens complémentaires clés
-  5. Traitement (grandes lignes)
-  6. Pièges & perles ECN
-- Chaque segment : texte généré LLM + liens YouTube suggérés (inclus dans le prompt)
-- **Chat LLM** : sticky — sidebar sur desktop, panneau bas fixe sur mobile — disponible dès le début, contexte = item en cours + segment actuel
-- Après segment 6 : bouton **"Voir le cas clinique"**
+- Header : titre de l'item + barre de progression sur les 14 étapes ("Étape X/14")
+- Illness script affiché **étape par étape** avec bouton "Suivant →" entre chaque
+- Étapes dans cet ordre fixe :
+  1. Physiologie normale (anatomie/histologie/biologie cellulaire pertinentes)
+  2. Le primum movens & physiopathologie d'ensemble
+  3. Facteurs favorisants, pathogénie & épidémiologie (patient typique)
+  4. Chronologie (apparition, progression, valeur diagnostique du temps)
+  5. Motif de consultation (chief complaint, 1 phrase + rappel physiopatho)
+  6. Tableau clinique complet
+  7. Signes de gravité & urgence
+  8. Diagnostics différentiels
+  9. Éléments différentiels (spécificité clinique de la maladie)
+  10. Examens complémentaires (1ère/2e/3e intention + rationale de chacun)
+  11. Diagnostic positif (critères, nature du diagnostic)
+  12. Prise en charge de base (exploration, ttt, pronostic)
+  13. Synthèse narrative (philosophie de prise en charge)
+  14. Pièges, erreurs fréquentes & traquenards ECN
+- Chaque étape : texte généré LLM + 1 lien YouTube suggéré (inclus dans le prompt)
+- **Chat LLM** : sticky — sidebar sur desktop, sur mobile barre compacte fixée en bas (toujours visible) qui ouvre un tiroir plein écran au tap — disponible dès le début, contexte = item en cours + étape actuelle
+- Après étape 14 : bouton **"Voir le cas clinique"**
 - **Cas clinique** : vignette ouverte 150–200 mots + 3 questions ouvertes progressives générées LLM → l'user répond librement → correction narrative générée LLM
 - Bouton **"Régénérer un nouveau cas"** disponible après correction
 - Tout l'historique (chat + cas clinique) sauvegardé en base
@@ -105,22 +114,44 @@ chat_history
 ```
 Tu es un enseignant en médecine française préparant un étudiant aux ECN.
 Génère un illness script structuré pour l'item ECN : [ITEM_TITRE].
-Réponds en 6 segments distincts, chacun précédé de son titre exact :
-1. Terrain & facteurs prédisposants
-2. Physiopathologie / mécanisme
-3. Présentation clinique
-4. Examens complémentaires clés
-5. Traitement (grandes lignes)
-6. Pièges & perles ECN
-Pour chaque segment, suggère 1 lien YouTube pertinent en français si disponible.
+Réponds en 14 étapes distinctes, chacune précédée de son titre exact :
+1. Physiologie normale — anatomie régionale, anatomie de surface, histologie,
+   génétique et biologie cellulaire pertinentes pour cette pathologie
+2. Le primum movens & physiopathologie d'ensemble — l'élément initial qui
+   dérègle tout, puis les mécanismes en cascade, en bullet points denses
+3. Facteurs favorisants, pathogénie & épidémiologie — facteurs de risque et
+   leur lien avec la pathogénie, "patient typique", fréquence globale
+4. Chronologie — âge/moment d'apparition clinique et biologique, vitesse de
+   progression, valeur diagnostique différentielle du temps
+5. Motif de consultation — 1 phrase pour le(s) chief complaint(s), 1 phrase
+   de rappel physiopathologique (le tableau clinique complet vient après)
+6. Tableau clinique — description longue et complète : symptômes, signes,
+   examen clinique, sans parler des examens complémentaires
+7. Urgence — ce qui définit une situation grave nécessitant une prise en
+   charge urgente
+8. Diagnostics différentiels — au regard du motif de consultation et du
+   tableau clinique global
+9. Éléments différentiels — ce qui est clinique­ment unique à cette maladie
+   et la distingue des diagnostics différentiels
+10. Examens complémentaires — 1ère, 2e, 3e intention si pertinent, exhaustif
+    (biologie incluse), avec le rationnel de chaque examen
+11. Diagnostic positif — critères exacts, nature du diagnostic (clinique,
+    biologique, radiologique...)
+12. Prise en charge de base — exploration, diagnostics à exclure, bilan
+    d'extension, traitement, pronostic
+13. Synthèse narrative — la philosophie globale de prise en charge de cette
+    maladie, en quelques phrases
+14. Pièges & erreurs fréquentes — méconceptions, traquenards ECN, erreurs
+    cliniques classiques à éviter
+Pour chaque étape, suggère 1 lien YouTube pertinent en français si disponible.
 Sois dense, clinique, orienté ECN. Pas encyclopédique.
 ```
 
 ### Prompt 2 — Chat contextuel
 ```
 Tu es un tuteur médical pour étudiant en médecine française (ECN).
-Item en cours : [ITEM_TITRE]. Segment actuel : [SEGMENT_TITRE].
-Contenu du segment : [SEGMENT_CONTENU].
+Item en cours : [ITEM_TITRE]. Étape actuelle : [ETAPE_TITRE].
+Contenu de l'étape : [ETAPE_CONTENU].
 Réponds aux questions de l'étudiant de façon pédagogique, concise, orientée ECN.
 ```
 
@@ -178,7 +209,7 @@ Philosophie : "Done, Screenshoted, Critiqued, Improved and over and over"
 ### Phase 2 — Frontend pur (données mockées)
 2.1 Dashboard complet — données hardcodées
 2.2 Slot machine — animation complète, son, boutons
-2.3 Study page — layout complet, 6 segments mockés, chat panel vide, cas clinique mocké
+2.3 Study page — layout complet, 14 étapes mockées, chat panel vide, cas clinique mocké
 → L'app est navigable de bout en bout, tout est beau, rien n'est connecté
 
 ### Phase 3 — Supabase setup

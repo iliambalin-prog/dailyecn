@@ -1,20 +1,109 @@
-import Link from "next/link";
+"use client";
 
+import * as React from "react";
+import { ChevronDown, MessageCircle } from "lucide-react";
+
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { ChatPanel } from "@/components/study/chat-panel";
+import { VideoSuggestion } from "@/components/study/video-suggestion";
+import { MOCK_ILLNESS_SCRIPT } from "@/lib/illness-script";
 
 export default function EtudePage() {
+  const [currentStep, setCurrentStep] = React.useState(0);
+
+  const steps = MOCK_ILLNESS_SCRIPT.steps;
+  const step = steps[currentStep];
+  const isLast = currentStep === steps.length - 1;
+  const progress = ((currentStep + 1) / steps.length) * 100;
+
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6 text-center">
-      <h1 className="font-serif text-3xl font-bold text-foreground">
-        Page d&apos;étude
-      </h1>
-      <p className="max-w-md text-muted-foreground">
-        L&apos;illness script segmenté, le chat contextuel et le cas clinique
-        arrivent ici (Phase 2.3).
-      </p>
-      <Button asChild variant="outline">
-        <Link href="/">Retour au dashboard</Link>
-      </Button>
+    <div className="flex min-h-screen flex-col bg-background lg:flex-row">
+      <div className="flex-1">
+        <div className="mx-auto max-w-2xl px-6 py-10 pb-28 sm:px-10 lg:pb-16">
+          <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            Item {MOCK_ILLNESS_SCRIPT.itemNumber}
+          </p>
+          <h1 className="mt-1 font-serif text-3xl font-bold text-foreground sm:text-4xl">
+            {MOCK_ILLNESS_SCRIPT.itemTitle}
+          </h1>
+
+          <div className="mt-6">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-foreground/10">
+              <div
+                className="h-full bg-foreground transition-all duration-500"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Étape {currentStep + 1}/{steps.length}
+            </p>
+          </div>
+
+          <div key={currentStep} className="mt-10">
+            <h2 className="font-serif text-2xl font-bold text-foreground">
+              {currentStep + 1}. {step.title}
+            </h2>
+
+            <div className="mt-4 space-y-4">
+              {step.paragraphs.map((paragraph, i) => (
+                <p key={i} className="leading-relaxed text-foreground/90">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            <VideoSuggestion query={step.videoQuery} />
+
+            {isLast ? (
+              <div className="mt-10 flex flex-col items-center gap-2 text-center">
+                <p className="font-serif text-xl font-bold text-foreground">
+                  Illness script terminé
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Le cas clinique arrive bientôt.
+                </p>
+              </div>
+            ) : (
+              <div className="mt-10 flex flex-col items-center gap-3">
+                <ChevronDown className="size-5 text-muted-foreground" />
+                <Button size="lg" onClick={() => setCurrentStep((s) => s + 1)}>
+                  Suivant
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="hidden border-l border-foreground/10 lg:block lg:w-96 lg:shrink-0">
+        <div className="sticky top-0 h-screen">
+          <ChatPanel stepTitle={step.title} />
+        </div>
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-foreground/10 bg-background p-3 lg:hidden">
+        <Sheet>
+          <SheetTrigger asChild>
+            <button
+              type="button"
+              className="flex w-full items-center gap-2 rounded-md border border-foreground/20 px-3 py-2.5 text-left text-sm text-muted-foreground transition-colors hover:border-foreground/40"
+            >
+              <MessageCircle className="size-4 shrink-0" />
+              Poser une question au tuteur IA…
+            </button>
+          </SheetTrigger>
+          <SheetContent side="bottom" className="h-[80vh] p-0">
+            <SheetTitle className="sr-only">Tuteur IA</SheetTitle>
+            <ChatPanel stepTitle={step.title} className="pt-2" />
+          </SheetContent>
+        </Sheet>
+      </div>
     </div>
   );
 }
