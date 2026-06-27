@@ -43,8 +43,9 @@ export default function EtudePage() {
   }
 
   function handleAskAboutParagraph(paragraph: string) {
-    setChatInput(paragraph);
-    window.setTimeout(() => handleSendMessage(paragraph), 200);
+    const prompt = `Explique en profondeur le concept suivant : « ${paragraph} »`;
+    setChatInput(prompt);
+    window.setTimeout(() => handleSendMessage(prompt), 200);
   }
 
   const steps = MOCK_ILLNESS_SCRIPT.steps;
@@ -82,19 +83,17 @@ export default function EtudePage() {
 
             <div className="mt-4 space-y-4">
               {step.paragraphs.map((paragraph, i) => (
-                <div key={i} className="flex items-start gap-2">
-                  <p className="flex-1 leading-relaxed text-foreground/90">
-                    {paragraph}
-                  </p>
+                <p key={i} className="leading-relaxed text-foreground/90">
+                  {paragraph}{" "}
                   <button
                     type="button"
                     aria-label="Demander au tuteur IA d'expliquer ce paragraphe"
                     onClick={() => handleAskAboutParagraph(paragraph)}
-                    className="mt-1 shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex translate-y-0.5 text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <Lightbulb className="size-4" />
                   </button>
-                </div>
+                </p>
               ))}
             </div>
 
