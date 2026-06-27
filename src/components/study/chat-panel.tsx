@@ -23,7 +23,7 @@ interface ChatPanelProps {
 
 function ThinkingDots() {
   return (
-    <div className="flex items-center gap-1 rounded-md border border-foreground/15 bg-background px-3 py-2.5">
+    <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-foreground/15 bg-background px-4 py-3">
       {[0, 1, 2].map((i) => (
         <span
           key={i}
@@ -73,13 +73,13 @@ function ChatPanel({
           {messages.map((message, i) =>
             message.role === "user" ? (
               <div key={i} className="flex justify-end">
-                <p className="max-w-[85%] rounded-md bg-foreground px-3 py-2 text-sm text-background">
+                <p className="max-w-[85%] rounded-2xl rounded-br-md bg-foreground px-4 py-2.5 text-sm text-background">
                   {message.content}
                 </p>
               </div>
             ) : (
               <div key={i} className="flex justify-start">
-                <p className="max-w-[85%] rounded-md border border-foreground/15 px-3 py-2 text-sm text-foreground/90">
+                <p className="max-w-[85%] rounded-2xl rounded-bl-md border border-foreground/15 px-4 py-2.5 text-sm text-foreground/90">
                   {message.content}
                 </p>
               </div>
@@ -102,9 +102,9 @@ function ChatPanel({
           value={input}
           onChange={(e) => onInputChange(e.target.value)}
           placeholder="Pose une question sur cette étape…"
-          className="w-full rounded-md border border-foreground/20 bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground"
+          className="w-full rounded-full border border-foreground/20 bg-background px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground"
         />
-        <Button type="submit" size="icon" aria-label="Envoyer">
+        <Button type="submit" size="icon" aria-label="Envoyer" className="rounded-full">
           <Send className="size-4" />
         </Button>
       </form>
