@@ -10,12 +10,37 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { ChatPanel } from "@/components/study/chat-panel";
+import { ChatPanel, type ChatMessage } from "@/components/study/chat-panel";
 import { VideoSuggestion } from "@/components/study/video-suggestion";
 import { MOCK_ILLNESS_SCRIPT } from "@/lib/illness-script";
 
+// Phase 2 (frontend pur) : pas d'IA branchée — réponses génériques tirées au
+// hasard pour simuler la conversation. À remplacer par Prompt 2 en Phase 5.
+const MOCK_REPLIES = [
+  "Bonne question — la vraie réponse contextualisée arrivera avec la Phase 5 (IA connectée), mais ton message est bien noté.",
+  "Je ne suis pas encore branché à un modèle réel, mais cette fonctionnalité arrive bientôt. Continue d'avancer sur l'étape en attendant !",
+  "Pour l'instant je ne peux pas répondre précisément à ça, mais cette question sera traitée dès l'intégration de l'IA.",
+  "Excellente remarque à creuser — le tuteur pourra y répondre en détail une fois connecté à un vrai modèle.",
+];
+
 export default function EtudePage() {
   const [currentStep, setCurrentStep] = React.useState(0);
+  const [messages, setMessages] = React.useState<ChatMessage[]>([]);
+  const [chatInput, setChatInput] = React.useState("");
+  const [isThinking, setIsThinking] = React.useState(false);
+
+  function handleSendMessage() {
+    const content = chatInput.trim();
+    if (!content) return;
+    setMessages((prev) => [...prev, { role: "user", content }]);
+    setChatInput("");
+    setIsThinking(true);
+    window.setTimeout(() => {
+      const reply = MOCK_REPLIES[Math.floor(Math.random() * MOCK_REPLIES.length)];
+      setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+      setIsThinking(false);
+    }, 1100);
+  }
 
   const steps = MOCK_ILLNESS_SCRIPT.steps;
   const step = steps[currentStep];
@@ -83,7 +108,14 @@ export default function EtudePage() {
 
       <div className="hidden border-l border-foreground/10 lg:block lg:w-96 lg:shrink-0">
         <div className="sticky top-0 h-screen">
-          <ChatPanel stepTitle={step.title} />
+          <ChatPanel
+            stepTitle={step.title}
+            messages={messages}
+            isThinking={isThinking}
+            input={chatInput}
+            onInputChange={setChatInput}
+            onSend={handleSendMessage}
+          />
         </div>
       </div>
 
@@ -100,7 +132,15 @@ export default function EtudePage() {
           </SheetTrigger>
           <SheetContent side="bottom" className="h-[80vh] p-0">
             <SheetTitle className="sr-only">Tuteur IA</SheetTitle>
-            <ChatPanel stepTitle={step.title} className="pt-2" />
+            <ChatPanel
+              stepTitle={step.title}
+              messages={messages}
+              isThinking={isThinking}
+              input={chatInput}
+              onInputChange={setChatInput}
+              onSend={handleSendMessage}
+              className="pt-2"
+            />
           </SheetContent>
         </Sheet>
       </div>

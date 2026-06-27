@@ -1,14 +1,55 @@
+"use client";
+
+import * as React from "react";
 import { Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
 interface ChatPanelProps {
   stepTitle: string;
+  messages: ChatMessage[];
+  isThinking: boolean;
+  input: string;
+  onInputChange: (value: string) => void;
+  onSend: () => void;
   className?: string;
 }
 
-function ChatPanel({ stepTitle, className }: ChatPanelProps) {
+function ThinkingDots() {
+  return (
+    <div className="flex items-center gap-1 rounded-md border border-foreground/15 bg-background px-3 py-2.5">
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          className="size-1.5 rounded-full bg-muted-foreground/60 animate-bounce"
+          style={{ animationDelay: `${i * 150}ms` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function ChatPanel({
+  stepTitle,
+  messages,
+  isThinking,
+  input,
+  onInputChange,
+  onSend,
+  className,
+}: ChatPanelProps) {
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!input.trim()) return;
+    onSend();
+  }
+
   return (
     <div className={cn("flex h-full flex-col bg-background", className)}>
       <div className="border-b border-foreground/10 px-5 py-4">
@@ -20,24 +61,53 @@ function ChatPanel({ stepTitle, className }: ChatPanelProps) {
         </p>
       </div>
 
-      <div className="flex flex-1 items-center justify-center px-6 text-center">
-        <p className="text-sm text-muted-foreground">
-          Le chat sera disponible une fois l&apos;IA connectée (Phase 5). Tu
-          pourras poser ici toute question sur l&apos;étape en cours.
-        </p>
-      </div>
+      {messages.length === 0 && !isThinking ? (
+        <div className="flex flex-1 items-center justify-center px-6 text-center">
+          <p className="text-sm text-muted-foreground">
+            Pose une question sur cette étape — le tuteur te répond
+            ci-dessous.
+          </p>
+        </div>
+      ) : (
+        <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
+          {messages.map((message, i) =>
+            message.role === "user" ? (
+              <div key={i} className="flex justify-end">
+                <p className="max-w-[85%] rounded-md bg-foreground px-3 py-2 text-sm text-background">
+                  {message.content}
+                </p>
+              </div>
+            ) : (
+              <div key={i} className="flex justify-start">
+                <p className="max-w-[85%] rounded-md border border-foreground/15 px-3 py-2 text-sm text-foreground/90">
+                  {message.content}
+                </p>
+              </div>
+            ),
+          )}
+          {isThinking && (
+            <div className="flex justify-start">
+              <ThinkingDots />
+            </div>
+          )}
+        </div>
+      )}
 
-      <div className="flex items-center gap-2 border-t border-foreground/10 p-4">
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-2 border-t border-foreground/10 p-4"
+      >
         <input
           type="text"
-          disabled
+          value={input}
+          onChange={(e) => onInputChange(e.target.value)}
           placeholder="Pose une question sur cette étape…"
-          className="w-full rounded-md border border-foreground/20 bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground disabled:opacity-50"
+          className="w-full rounded-md border border-foreground/20 bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground"
         />
-        <Button size="icon" disabled aria-label="Envoyer">
+        <Button type="submit" size="icon" aria-label="Envoyer">
           <Send className="size-4" />
         </Button>
-      </div>
+      </form>
     </div>
   );
 }
