@@ -39,7 +39,7 @@ export default function EtudePage() {
       const reply = MOCK_REPLIES[Math.floor(Math.random() * MOCK_REPLIES.length)];
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
       setIsThinking(false);
-    }, 1100);
+    }, 4000);
   }
 
   function handleAskAboutParagraph(paragraph: string) {

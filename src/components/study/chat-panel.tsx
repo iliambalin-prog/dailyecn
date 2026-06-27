@@ -44,6 +44,39 @@ function ChatPanel({
   onSend,
   className,
 }: ChatPanelProps) {
+  const scrollRef = React.useRef<HTMLDivElement>(null);
+  const scrollAnimationRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    if (scrollAnimationRef.current !== null) {
+      cancelAnimationFrame(scrollAnimationRef.current);
+    }
+
+    const node = el;
+    const start = node.scrollTop;
+    const distance = node.scrollHeight - node.clientHeight - start;
+    const duration = 950;
+    const startTime = performance.now();
+
+    function step(now: number) {
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic : décélération plus douce et plus longue
+      node.scrollTop = start + distance * eased;
+      scrollAnimationRef.current = t < 1 ? requestAnimationFrame(step) : null;
+    }
+    scrollAnimationRef.current = requestAnimationFrame(step);
+
+    return () => {
+      if (scrollAnimationRef.current !== null) {
+        cancelAnimationFrame(scrollAnimationRef.current);
+      }
+    };
+  }, [messages, isThinking]);
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!input.trim()) return;
@@ -69,7 +102,7 @@ function ChatPanel({
           </p>
         </div>
       ) : (
-        <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
+        <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
           {messages.map((message, i) =>
             message.role === "user" ? (
               <div key={i} className="flex justify-end">
