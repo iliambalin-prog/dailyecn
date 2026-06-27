@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { ChevronDown, Lightbulb, MessageCircle } from "lucide-react";
 
 import {
   Sheet,
@@ -29,10 +29,10 @@ export default function EtudePage() {
   const [chatInput, setChatInput] = React.useState("");
   const [isThinking, setIsThinking] = React.useState(false);
 
-  function handleSendMessage() {
-    const content = chatInput.trim();
-    if (!content) return;
-    setMessages((prev) => [...prev, { role: "user", content }]);
+  function handleSendMessage(content: string) {
+    const trimmed = content.trim();
+    if (!trimmed) return;
+    setMessages((prev) => [...prev, { role: "user", content: trimmed }]);
     setChatInput("");
     setIsThinking(true);
     window.setTimeout(() => {
@@ -40,6 +40,11 @@ export default function EtudePage() {
       setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
       setIsThinking(false);
     }, 1100);
+  }
+
+  function handleAskAboutParagraph(paragraph: string) {
+    setChatInput(paragraph);
+    window.setTimeout(() => handleSendMessage(paragraph), 200);
   }
 
   const steps = MOCK_ILLNESS_SCRIPT.steps;
@@ -77,9 +82,19 @@ export default function EtudePage() {
 
             <div className="mt-4 space-y-4">
               {step.paragraphs.map((paragraph, i) => (
-                <p key={i} className="leading-relaxed text-foreground/90">
-                  {paragraph}
-                </p>
+                <div key={i} className="flex items-start gap-2">
+                  <p className="flex-1 leading-relaxed text-foreground/90">
+                    {paragraph}
+                  </p>
+                  <button
+                    type="button"
+                    aria-label="Demander au tuteur IA d'expliquer ce paragraphe"
+                    onClick={() => handleAskAboutParagraph(paragraph)}
+                    className="mt-1 shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Lightbulb className="size-4" />
+                  </button>
+                </div>
               ))}
             </div>
 
@@ -114,7 +129,7 @@ export default function EtudePage() {
             isThinking={isThinking}
             input={chatInput}
             onInputChange={setChatInput}
-            onSend={handleSendMessage}
+            onSend={() => handleSendMessage(chatInput)}
           />
         </div>
       </div>
@@ -138,7 +153,7 @@ export default function EtudePage() {
               isThinking={isThinking}
               input={chatInput}
               onInputChange={setChatInput}
-              onSend={handleSendMessage}
+              onSend={() => handleSendMessage(chatInput)}
               className="pt-2"
             />
           </SheetContent>
