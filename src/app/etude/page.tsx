@@ -10,6 +10,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { HistoryDrawer } from "@/components/dashboard/history-drawer";
 import { ChatPanel, type ChatMessage } from "@/components/study/chat-panel";
 import { VideoSuggestion } from "@/components/study/video-suggestion";
 import { MOCK_ILLNESS_SCRIPT } from "@/lib/illness-script";
@@ -55,6 +56,8 @@ export default function EtudePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background lg:flex-row">
+      <HistoryDrawer exit side="left" className="fixed left-4 top-4 z-50" />
+
       <div className="flex-1">
         <div className="mx-auto max-w-2xl px-6 py-10 pb-28 sm:px-10 lg:pb-16">
           <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
@@ -123,7 +126,6 @@ export default function EtudePage() {
       <div className="hidden border-l border-foreground/10 lg:block lg:w-96 lg:shrink-0">
         <div className="sticky top-0 h-screen">
           <ChatPanel
-            stepTitle={step.title}
             messages={messages}
             isThinking={isThinking}
             input={chatInput}
@@ -147,7 +149,6 @@ export default function EtudePage() {
           <SheetContent side="bottom" className="h-[80vh] p-0">
             <SheetTitle className="sr-only">Tuteur IA</SheetTitle>
             <ChatPanel
-              stepTitle={step.title}
               messages={messages}
               isThinking={isThinking}
               input={chatInput}

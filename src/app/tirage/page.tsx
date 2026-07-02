@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -17,6 +17,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { HistoryDrawer } from "@/components/dashboard/history-drawer";
 import { SlotReel, ROW_HEIGHT, VISIBLE_ROWS } from "@/components/dashboard/slot-reel";
 import type { EcnItem } from "@/lib/ecn-items";
 import { buildMockStatusMap, pickAvailableItem } from "@/lib/item-status";
@@ -34,7 +35,6 @@ const SLIDE_TRANSFORM = "translateX(calc(-1 * clamp(24px, 12vw, 180px)))";
 export default function TiragePage() {
   const router = useRouter();
   const [phase, setPhase] = React.useState<Phase>("spinning");
-  const [muted, setMuted] = React.useState(false);
   const [todayItem, setTodayItem] = React.useState<EcnItem | null>(null);
 
   // Drawn client-side only (Math.random) to avoid SSR/client hydration
@@ -51,19 +51,12 @@ export default function TiragePage() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6 py-16">
+      <HistoryDrawer exit side="left" className="fixed left-4 top-4 z-50" />
+
       <div
         className="relative w-full max-w-2xl"
         style={{ minHeight: WINDOW_HEIGHT }}
       >
-        <button
-          type="button"
-          aria-label={muted ? "Activer le son" : "Couper le son"}
-          onClick={() => setMuted((m) => !m)}
-          className="absolute right-2 top-2 text-muted-foreground transition-colors hover:text-foreground"
-        >
-          {muted ? <VolumeX className="size-5" /> : <Volume2 className="size-5" />}
-        </button>
-
         <div
           className="flex justify-center"
           style={{
@@ -76,7 +69,7 @@ export default function TiragePage() {
               <SlotReel
                 pool={MOCK_ITEM_POOL}
                 target={todayItem}
-                muted={muted}
+                muted={false}
                 onComplete={() => setPhase("landed")}
               />
             )}

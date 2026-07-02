@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowLeft,
   ChartPie,
   HelpCircle,
   List,
@@ -12,7 +13,19 @@ import {
   User,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -65,7 +78,17 @@ function ChapterTitle({
   );
 }
 
-function HistoryDrawer({ className }: { className?: string }) {
+function HistoryDrawer({
+  className,
+  exit = false,
+  side = "right",
+}: {
+  className?: string;
+  exit?: boolean;
+  side?: "left" | "right";
+}) {
+  const router = useRouter();
+
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -82,12 +105,41 @@ function HistoryDrawer({ className }: { className?: string }) {
         </Button>
       </SheetTrigger>
       <SheetContent
-        side="right"
+        side={side}
         className="w-full overflow-y-auto sm:max-w-md"
       >
         <SheetTitle className="sr-only">Menu de navigation</SheetTitle>
 
         <div className="flex flex-col gap-4 px-6 pt-10">
+          {exit && (
+            <>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button size="lg" className="w-full gap-2 text-base">
+                    <ArrowLeft className="size-5" />
+                    Sortir
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Quitter cette page ?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      Tu retrouveras cet item à tout moment dans
+                      l&rsquo;historique, depuis ce même menu.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Annuler</AlertDialogCancel>
+                    <AlertDialogAction onClick={() => router.push("/")}>
+                      Confirmer
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+              <Separator />
+            </>
+          )}
+
           <ChapterTitle>Révisions</ChapterTitle>
 
           <Button size="lg" className="w-full gap-2">

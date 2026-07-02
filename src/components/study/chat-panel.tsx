@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Send } from "lucide-react";
+import { Copy, Lightbulb, Send, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,6 @@ export interface ChatMessage {
 }
 
 interface ChatPanelProps {
-  stepTitle: string;
   messages: ChatMessage[];
   isThinking: boolean;
   input: string;
@@ -36,7 +35,6 @@ function ThinkingDots() {
 }
 
 function ChatPanel({
-  stepTitle,
   messages,
   isThinking,
   input,
@@ -46,6 +44,8 @@ function ChatPanel({
 }: ChatPanelProps) {
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const scrollAnimationRef = React.useRef<number | null>(null);
+  const [favorites, setFavorites] = React.useState<Set<number>>(new Set());
+  const [copiedIndex, setCopiedIndex] = React.useState<number | null>(null);
 
   React.useEffect(() => {
     const el = scrollRef.current;
@@ -83,14 +83,32 @@ function ChatPanel({
     onSend();
   }
 
+  function toggleFavorite(i: number) {
+    setFavorites((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) {
+        next.delete(i);
+      } else {
+        next.add(i);
+      }
+      return next;
+    });
+  }
+
+  function handleCopy(i: number, content: string) {
+    navigator.clipboard?.writeText(content);
+    setCopiedIndex(i);
+    window.setTimeout(() => {
+      setCopiedIndex((cur) => (cur === i ? null : cur));
+    }, 1500);
+  }
+
   return (
     <div className={cn("flex h-full flex-col bg-background", className)}>
-      <div className="border-b border-foreground/10 px-5 py-4">
+      <div className="flex items-center gap-2 border-b border-foreground/10 px-5 py-4">
+        <Lightbulb className="size-4 text-foreground" />
         <p className="font-serif text-lg font-bold text-foreground">
           Tuteur IA
-        </p>
-        <p className="mt-0.5 text-xs text-muted-foreground">
-          Étape en cours : {stepTitle}
         </p>
       </div>
 
@@ -105,16 +123,55 @@ function ChatPanel({
         <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
           {messages.map((message, i) =>
             message.role === "user" ? (
-              <div key={i} className="flex justify-end">
+              <div
+                key={i}
+                className="flex animate-in fade-in-0 slide-in-from-bottom-2 justify-end duration-300 ease-out"
+              >
                 <p className="max-w-[85%] rounded-2xl rounded-br-md bg-foreground px-4 py-2.5 text-sm text-background">
                   {message.content}
                 </p>
               </div>
             ) : (
-              <div key={i} className="flex justify-start">
+              <div
+                key={i}
+                className="flex animate-in fade-in-0 slide-in-from-bottom-2 flex-col items-start gap-1 duration-300 ease-out"
+              >
                 <p className="max-w-[85%] rounded-2xl rounded-bl-md border border-foreground/15 px-4 py-2.5 text-sm text-foreground/90">
                   {message.content}
                 </p>
+                <div className="flex items-center gap-2 px-1">
+                  <button
+                    type="button"
+                    aria-label="Copier la réponse"
+                    title="Copier"
+                    onClick={() => handleCopy(i, message.content)}
+                    className="text-muted-foreground/60 transition-colors hover:text-foreground"
+                  >
+                    <Copy className="size-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Marquer comme favori"
+                    title="Favori"
+                    onClick={() => toggleFavorite(i)}
+                    className={cn(
+                      "transition-colors hover:text-foreground",
+                      favorites.has(i)
+                        ? "text-foreground"
+                        : "text-muted-foreground/60",
+                    )}
+                  >
+                    <Star
+                      className="size-3.5"
+                      fill={favorites.has(i) ? "currentColor" : "none"}
+                    />
+                  </button>
+                  {copiedIndex === i && (
+                    <span className="text-[11px] text-muted-foreground">
+                      Copié
+                    </span>
+                  )}
+                </div>
               </div>
             ),
           )}
