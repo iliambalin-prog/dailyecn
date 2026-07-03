@@ -29,6 +29,7 @@ export default function EtudePage() {
   const [messages, setMessages] = React.useState<ChatMessage[]>([]);
   const [chatInput, setChatInput] = React.useState("");
   const [isThinking, setIsThinking] = React.useState(false);
+  const [chatOpen, setChatOpen] = React.useState(false);
 
   function handleSendMessage(content: string) {
     const trimmed = content.trim();
@@ -46,6 +47,7 @@ export default function EtudePage() {
   function handleAskAboutParagraph(paragraph: string) {
     const prompt = `Explique en profondeur le concept suivant : « ${paragraph} »`;
     setChatInput(prompt);
+    setChatOpen(true);
     window.setTimeout(() => handleSendMessage(prompt), 200);
   }
 
@@ -136,7 +138,7 @@ export default function EtudePage() {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-foreground/10 bg-background p-3 lg:hidden">
-        <Sheet>
+        <Sheet open={chatOpen} onOpenChange={setChatOpen}>
           <SheetTrigger asChild>
             <button
               type="button"

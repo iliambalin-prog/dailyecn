@@ -36,11 +36,19 @@ export default function TiragePage() {
   const router = useRouter();
   const [phase, setPhase] = React.useState<Phase>("spinning");
   const [todayItem, setTodayItem] = React.useState<EcnItem | null>(null);
+  const [isDesktop, setIsDesktop] = React.useState(false);
 
   // Drawn client-side only (Math.random) to avoid SSR/client hydration
   // mismatch — same constraint as SlotReel's own reel shuffle.
   React.useEffect(() => {
     setTodayItem(pickAvailableItem(MOCK_ITEM_POOL, buildMockStatusMap()));
+  }, []);
+
+  React.useEffect(() => {
+    const check = () => setIsDesktop(window.innerWidth >= 1024);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
   }, []);
 
   React.useEffect(() => {
@@ -60,7 +68,7 @@ export default function TiragePage() {
         <div
           className="flex justify-center"
           style={{
-            transform: phase === "lifted" ? SLIDE_TRANSFORM : "translateX(0)",
+            transform: phase === "lifted" && isDesktop ? SLIDE_TRANSFORM : "translateX(0)",
             transition: "transform 900ms cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         >
